@@ -66,7 +66,7 @@ export default function PresentationForm({ page = "slide-site" }: { page?: strin
             rel="noopener noreferrer"
             data-testid="link-catalog-unlock"
           >
-            <Button size="lg" className="rounded-full px-8 gap-2 bg-[#26A69A] text-white">
+            <Button size="lg" className="rounded-full px-8 gap-2 bg-[#1E6CB6] text-white">
               <FileText className="w-4 h-4" />
               Unlock Catalog & Spec Packet
             </Button>
@@ -273,7 +273,7 @@ export default function PresentationForm({ page = "slide-site" }: { page?: strin
           type="submit"
           size="lg"
           disabled={mutation.isPending}
-          className="w-full rounded-full text-base font-semibold py-6 bg-[#26A69A] text-white"
+          className="w-full rounded-full text-base font-semibold py-6 bg-[#1E6CB6] text-white"
           data-testid="button-submit-form"
         >
           {mutation.isPending ? (

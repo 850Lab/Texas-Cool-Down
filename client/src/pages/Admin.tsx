@@ -49,8 +49,8 @@ export default function Admin() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/60">
-            <div className="w-14 h-14 bg-[#26A69A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <Lock className="w-7 h-7 text-[#26A69A]" />
+            <div className="w-14 h-14 bg-[#1E6CB6]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Lock className="w-7 h-7 text-[#1E6CB6]" />
             </div>
             <h1 className="text-xl font-bold text-center text-slate-800 mb-6">Admin Access</h1>
             <form onSubmit={handleLogin} className="space-y-4">
@@ -72,7 +72,7 @@ export default function Admin() {
               <Button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full rounded-full bg-[#26A69A] text-white"
+                className="w-full rounded-full bg-[#1E6CB6] text-white"
                 data-testid="button-admin-login"
               >
                 {loginLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign In"}
@@ -180,7 +180,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   if (isLoading || !formData) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#26A69A]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#1E6CB6]" />
       </div>
     );
   }
@@ -212,7 +212,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                 View Site
               </Button>
             </a>
-            <Button size="sm" onClick={handleSave} disabled={saveMutation.isPending} className="rounded-full text-xs bg-[#26A69A] text-white gap-1.5" data-testid="button-admin-save">
+            <Button size="sm" onClick={handleSave} disabled={saveMutation.isPending} className="rounded-full text-xs bg-[#1E6CB6] text-white gap-1.5" data-testid="button-admin-save">
               {saveMutation.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               Save All
             </Button>

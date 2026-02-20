@@ -26,7 +26,7 @@ export default function Catalog() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#26A69A]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#1E6CB6]" />
       </div>
     );
   }
@@ -39,15 +39,15 @@ export default function Catalog() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full text-center">
         <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/60">
-          <div className="w-16 h-16 bg-[#26A69A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <FileText className="w-8 h-8 text-[#26A69A]" />
+          <div className="w-16 h-16 bg-[#1E6CB6]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <FileText className="w-8 h-8 text-[#1E6CB6]" />
           </div>
           <h1 className="text-xl font-bold text-slate-800 mb-2">Catalog & Spec Packet</h1>
           <p className="text-sm text-slate-500 mb-6">Your access has been verified. View or download the catalog below.</p>
 
           {data.catalogUrl ? (
             <a href={data.catalogUrl} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="rounded-full px-8 bg-[#26A69A] text-white gap-2" data-testid="button-download-catalog">
+              <Button size="lg" className="rounded-full px-8 bg-[#1E6CB6] text-white gap-2" data-testid="button-download-catalog">
                 <FileText className="w-4 h-4" />
                 Open Catalog
               </Button>
@@ -75,7 +75,7 @@ function CatalogGated() {
           </p>
           <div className="flex flex-col gap-3">
             <a href="/">
-              <Button size="lg" className="rounded-full px-8 bg-[#26A69A] text-white w-full" data-testid="button-back-home">
+              <Button size="lg" className="rounded-full px-8 bg-[#1E6CB6] text-white w-full" data-testid="button-back-home">
                 Request Deployment Review
               </Button>
             </a>

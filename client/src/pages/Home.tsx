@@ -159,7 +159,7 @@ export default function Home() {
 
       <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
         <div className="max-w-2xl">
-          <Badge className="mb-6 bg-[#26A69A]/20 text-[#26A69A] border-[#26A69A]/30 rounded-full px-4 py-1.5 text-sm no-default-hover-elevate no-default-active-elevate">
+          <Badge className="mb-6 bg-[#1E6CB6]/20 text-[#1E6CB6] border-[#1E6CB6]/30 rounded-full px-4 py-1.5 text-sm no-default-hover-elevate no-default-active-elevate">
             <MapPin className="w-3.5 h-3.5 mr-1.5" />
             {serviceArea.label}
           </Badge>
@@ -185,7 +185,7 @@ export default function Home() {
               "Defined production & delivery timelines"
             ]).map((b: string, i: number) => (
               <li key={i} className="flex items-center gap-3 text-slate-200">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#26A69A]" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6]" />
                 <span className="text-base">{b}</span>
               </li>
             ))}
@@ -195,7 +195,7 @@ export default function Home() {
             <Button
               size="lg"
               onClick={scrollToForm}
-              className="rounded-full px-8 py-6 text-base font-semibold bg-[#26A69A] text-white gap-2"
+              className="rounded-full px-8 py-6 text-base font-semibold bg-[#1E6CB6] text-white gap-2"
               data-testid="button-request-review"
             >
               Request Deployment Review
@@ -257,8 +257,8 @@ export default function Home() {
     <section id="section-2" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
       <div className="max-w-4xl mx-auto px-8 md:px-16">
         <div className="text-center mb-10">
-          <div className="w-16 h-16 bg-[#26A69A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Truck className="w-8 h-8 text-[#26A69A]" />
+          <div className="w-16 h-16 bg-[#1E6CB6]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <Truck className="w-8 h-8 text-[#1E6CB6]" />
           </div>
           <h2
             className="text-3xl md:text-5xl font-bold text-slate-800"
@@ -279,10 +279,10 @@ export default function Home() {
               key={i}
               className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-sm text-center"
             >
-              <div className="w-12 h-12 bg-[#26A69A]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                {i === 0 && <MapPin className="w-5 h-5 text-[#26A69A]" />}
-                {i === 1 && <Zap className="w-5 h-5 text-[#26A69A]" />}
-                {i === 2 && <Truck className="w-5 h-5 text-[#26A69A]" />}
+              <div className="w-12 h-12 bg-[#1E6CB6]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                {i === 0 && <MapPin className="w-5 h-5 text-[#1E6CB6]" />}
+                {i === 1 && <Zap className="w-5 h-5 text-[#1E6CB6]" />}
+                {i === 2 && <Truck className="w-5 h-5 text-[#1E6CB6]" />}
               </div>
               <p className="text-slate-700 font-medium">{card}</p>
             </div>
@@ -295,7 +295,7 @@ export default function Home() {
             className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
             data-testid="button-deployment-details"
           >
-            <ChevronDown className={`w-5 h-5 text-[#26A69A] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
+            <ChevronDown className={`w-5 h-5 text-[#1E6CB6] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
             View deployment details
           </button>
           {showDeploymentDetails && (
@@ -303,7 +303,7 @@ export default function Home() {
               <ul className="space-y-3 pt-4">
                 {deploymentDetails.map((d, i) => (
                   <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#26A69A] mt-2 shrink-0" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6] mt-2 shrink-0" />
                     {d}
                   </li>
                 ))}
@@ -417,8 +417,8 @@ export default function Home() {
                 "Lease vs purchase alignment"
               ]).map((b: string, i: number) => (
                 <li key={i} className="flex items-center gap-3 text-slate-600">
-                  <div className="w-6 h-6 rounded-full bg-[#26A69A]/10 flex items-center justify-center shrink-0">
-                    <ChevronRight className="w-3.5 h-3.5 text-[#26A69A]" />
+                  <div className="w-6 h-6 rounded-full bg-[#1E6CB6]/10 flex items-center justify-center shrink-0">
+                    <ChevronRight className="w-3.5 h-3.5 text-[#1E6CB6]" />
                   </div>
                   <span className="text-sm font-medium">{b}</span>
                 </li>
@@ -429,7 +429,7 @@ export default function Home() {
               <p className="text-sm text-slate-500 mb-4">
                 {c.pricing || "Lease or purchase structures available. Project-specific pricing reviewed during planning call."}
               </p>
-              <a href={`tel:${contactInfo.phone}`} className="inline-flex items-center gap-2 text-[#26A69A] font-semibold text-sm">
+              <a href={`tel:${contactInfo.phone}`} className="inline-flex items-center gap-2 text-[#1E6CB6] font-semibold text-sm">
                 <Phone className="w-4 h-4" />
                 {contactInfo.phone}
               </a>
@@ -476,7 +476,7 @@ export default function Home() {
   return (
     <div className="relative bg-white">
       {banner.enabled && (
-        <div className="bg-[#26A69A] text-white text-center py-2 px-4 text-sm font-medium z-50 relative" data-testid="banner">
+        <div className="bg-[#1E6CB6] text-white text-center py-2 px-4 text-sm font-medium z-50 relative" data-testid="banner">
           {banner.text}
         </div>
       )}
@@ -485,7 +485,7 @@ export default function Home() {
         <div className="fixed top-0 left-0 right-0 z-40" style={{ top: banner.enabled ? "32px" : "0" }}>
           <div className="h-1 bg-slate-200/50">
             <div
-              className="h-full bg-[#26A69A] transition-all duration-300 ease-out"
+              className="h-full bg-[#1E6CB6] transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -509,7 +509,7 @@ export default function Home() {
                 onClick={() => useHorizontal ? scrollToSlide(i) : scrollToSection(i)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   currentSlide === i && useHorizontal
-                    ? "bg-[#26A69A]/10 text-[#26A69A]"
+                    ? "bg-[#1E6CB6]/10 text-[#1E6CB6]"
                     : "text-slate-500"
                 }`}
                 data-testid={`nav-${label.toLowerCase().replace(/\s/g, "-")}`}
@@ -529,7 +529,7 @@ export default function Home() {
             <Button
               size="sm"
               onClick={scrollToForm}
-              className="rounded-full text-xs bg-[#26A69A] text-white"
+              className="rounded-full text-xs bg-[#1E6CB6] text-white"
               data-testid="button-header-cta"
             >
               Get Started
@@ -558,7 +558,7 @@ export default function Home() {
                 {label}
               </button>
             ))}
-            <a href={`tel:${contactInfo.phone}`} className="block px-3 py-2 text-sm text-[#26A69A] font-medium">
+            <a href={`tel:${contactInfo.phone}`} className="block px-3 py-2 text-sm text-[#1E6CB6] font-medium">
               <Phone className="w-3.5 h-3.5 inline mr-2" />
               {contactInfo.phone}
             </a>
