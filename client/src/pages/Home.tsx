@@ -59,7 +59,7 @@ export default function Home() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const useHorizontal = (!isMobile || presentationMode) && !isClassic;
+  const useHorizontal = !isMobile && !isClassic;
 
   const scrollToSlide = useCallback((index: number) => {
     if (!scrollRef.current) return;
@@ -155,7 +155,7 @@ export default function Home() {
           style={{ objectPosition: "center 30%" }}
           onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/97 via-slate-900/92 to-slate-900/82" />
+        <div className="absolute inset-0 bg-slate-900/90" />
       </div>
 
       <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
@@ -567,17 +567,6 @@ export default function Home() {
         )}
       </header>
 
-      {isMobile && !isClassic && (
-        <div className="fixed bottom-6 right-6 z-40">
-          <button
-            onClick={() => setPresentationMode(!presentationMode)}
-            className="bg-white shadow-lg rounded-full px-4 py-2.5 text-xs font-medium text-slate-600 border border-slate-200"
-            data-testid="button-presentation-toggle"
-          >
-            {presentationMode ? "Standard View" : "Presentation View"}
-          </button>
-        </div>
-      )}
 
       {useHorizontal ? (
         <div
