@@ -44,6 +44,7 @@ export default function Home() {
   const [showGalleryModal, setShowGalleryModal] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const isScrolling = useRef(false);
   const scrollTimeout = useRef<ReturnType<typeof setTimeout>>();
@@ -57,6 +58,14 @@ export default function Home() {
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setBannerVisible(window.scrollY < 50);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const useHorizontal = !isMobile && !isClassic;
@@ -151,8 +160,8 @@ export default function Home() {
         <img
           src={heroImage}
           alt="Cool Down Trailer"
-          className="w-full h-full object-contain"
-          style={{ objectPosition: "center center" }}
+          className="w-full h-full object-cover"
+          style={{ objectPosition: "center 30%" }}
           onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
         <div className="absolute inset-0 bg-slate-900/90" />
@@ -477,7 +486,12 @@ export default function Home() {
   return (
     <div className="relative bg-white">
       {banner.enabled && (
-        <div className="bg-[#1E6CB6] text-white text-center py-2 px-4 text-sm font-medium z-50 relative" data-testid="banner">
+        <div
+          className={`bg-[#1E6CB6] text-white text-center py-2 px-4 text-sm font-medium z-50 relative transition-all duration-300 ${
+            bannerVisible ? "opacity-100 max-h-10" : "opacity-0 max-h-0 py-0 overflow-hidden"
+          }`}
+          data-testid="banner"
+        >
           {banner.text}
         </div>
       )}
@@ -495,7 +509,7 @@ export default function Home() {
 
       <header
         className="fixed z-40 left-0 right-0 bg-white/80 backdrop-blur-xl border-b border-slate-200/50"
-        style={{ top: banner.enabled ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0") }}
+        style={{ top: banner.enabled && bannerVisible ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0"), transition: "top 0.3s ease" }}
       >
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
           <div className="flex items-center gap-2">
