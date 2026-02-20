@@ -152,9 +152,10 @@ export default function Home() {
           src={heroImage}
           alt="Cool Down Trailer"
           className="w-full h-full object-cover"
+          style={{ objectPosition: "center 30%" }}
           onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/88 to-slate-900/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/97 via-slate-900/92 to-slate-900/82" />
       </div>
 
       <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
