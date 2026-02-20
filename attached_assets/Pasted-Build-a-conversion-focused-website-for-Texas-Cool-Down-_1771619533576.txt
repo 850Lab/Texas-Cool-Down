@@ -1,0 +1,260 @@
+Build a conversion-focused website for “Texas Cool Down Trailers” designed as an executive briefing tool for enterprise buyers (e.g., Bechtel). The website must be informative but not wordy, and it must drive CALLS + PRESENTATIONS. It should not replace the catalog book or the live presentation.
+
+CORE GOALS
+- Primary: Calls + scheduled presentations (“deployment review”)
+- Secondary: credibility + clarity without information overload
+- The site must feel like a clean “Industrial PowerPoint” with bold radiant text and soft edges.
+
+STACK
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Runs on Replit
+- Content stored in /data/content.json (editable in Admin)
+- Uploaded images stored in /public/uploads and referenced in content.json
+- Leads stored in SQLite (backup + token tracking)
+- Leads also sent to Google Sheets via webhook env var GOOGLE_SHEETS_WEBHOOK_URL
+
+STYLE / VIBE (VERY IMPORTANT)
+- “Industrial PowerPoint” premium:
+  - Clean whites / steel-gray / cool-blue accent
+  - Bold radiant headline text (subtle glow/gradient, not neon)
+  - Soft edges everywhere (rounded 16–20px, smooth shadows, glassy panels)
+  - Images in rounded frames with soft shadow + optional frosted overlay
+  - Buttons pill-shaped, large, high contrast
+- No cheesy marketing. No hype. No gimmicks. Enterprise tone: operational and neutral.
+
+MOBILE BEHAVIOR
+- Default to vertical stacked sections on mobile (fast, readable).
+- Provide a toggle “Presentation View” that enables horizontal swipe mode on mobile for those who want it.
+
+DESKTOP EXPERIENCE (HORIZONTAL PRESENTATION)
+- Desktop must use horizontal scrolling with scroll-snap sections.
+- Motion feel must be linear and steady glide, not snappy.
+- Intercept mouse wheel vertical scrolling and translate to horizontal movement with smoothing (requestAnimationFrame).
+- Trackpad gestures must feel natural; avoid jitter.
+- Snap should occur gently at the end of scroll movement (no harsh immediate snaps).
+- Add a subtle top progress bar (thin line) indicating slide position (not loud dots).
+- Add left/right arrow navigation buttons on desktop; keyboard arrow keys must also navigate.
+- Sticky header with quick jump buttons. Jumping must animate a smooth glide to the target slide.
+
+NO PRICING POLICY
+- Do NOT display prices anywhere on the site.
+- Use wording: “Lease or purchase structures available. Project-specific pricing reviewed during planning call.”
+- This is enterprise positioning. No rate card.
+
+CATALOG POLICY (GATED)
+- Catalog is NOT publicly downloadable.
+- Catalog should only be revealed after a user submits the presentation request form.
+- Implement one-time token access:
+  - After form submit success: show “Catalog & spec packet unlocked” with a button to open /catalog?token=XXXX
+  - Store token in SQLite (one-time use; mark as used after first access).
+  - If token missing/invalid/used, show: “Catalog provided during scheduled overview.”
+- Admin can upload/replace catalog PDF, stored in /public/uploads/catalog.pdf (or versioned filename).
+- IMPORTANT: Do not expose a direct public link in navigation.
+
+CONTACT INFO DEFAULT (editable in admin)
+- Name: Brittany Richard
+- Title: Site Manager
+- Phone: 409-540-8249
+- Emails:
+  - brittany.richard@ktmaintenance.com
+  - brittany.richard@motiva.com
+Service area default: “Gulf Coast Region”
+
+ROUTES / PAGES
+- /  (Presentation Site: desktop horizontal / mobile vertical)
+- /presentation  (same form section, accessible as a route too)
+- /classic (optional but recommended): vertical layout for SEO and users who prefer it (same content)
+- /admin  (username/password protected)
+- /catalog (token gated)
+
+SITE STRUCTURE (SLIDES / SECTIONS)
+Create 6 sections. On desktop, each is a full-viewport horizontal slide with snap. On mobile vertical, each is a stacked section.
+
+SLIDE 1 — EXECUTIVE OVERVIEW
+Headline: “On-Site Cool Down Trailers for Industrial Turnarounds”
+Subhead: “Reduce walk time. Protect crews. Maintain production continuity.”
+3 bullets max:
+- “Gulf Coast deployments”
+- “Lease or purchase structures available”
+- “Defined production & delivery timelines”
+CTAs:
+- Primary: “Request Deployment Review”
+- Secondary: “Call Now”
+Include a “Gulf Coast Region” pill tag.
+Hero image (admin upload). Rounded soft-edge frame.
+
+SLIDE 2 — OPERATIONAL CONTEXT
+Headline: “Heat impacts productivity.”
+Bullets (3–4 max):
+- “Extended walk time off tools”
+- “Increased exposure during outages”
+- “Predictable seasonal demand”
+Keep it minimal. No paragraphs.
+
+SLIDE 3 — DEPLOYMENT MODEL (WITH DROPDOWN)
+Headline: “Structured deployment.”
+Cards (3):
+- “Placement near active work zones”
+- “Generator-compatible units”
+- “Scalable multi-unit planning”
+Add a collapsed dropdown:
+▶ View deployment details
+Expanded text (exact):
+- “Lease units available starting now”
+- “Purchase production capacity: 10 units every 2 weeks”
+- “Delivery timelines confirmed during planning call”
+Keep expanded content short and bullet-only.
+
+SLIDE 4 — EQUIPMENT MATERIALS (MATERIAL CLOSE-UPS ONLY)
+Headline: “Industrial-ready units.”
+Show 4 “material close-up cards”, each with an image and one-line caption. Do NOT show full trailer photos in this slide.
+Cards:
+1) Enclosed plexiglass design
+   - Image: plexiglass edge/frame close-up (admin upload)
+   - Caption: “Enclosed panels designed for controlled airflow.”
+2) A/C equipped
+   - Image: A/C unit detail close-up (admin upload)
+   - Caption: “Integrated cooling for high-temp jobsite conditions.”
+3) Generator compatible
+   - Image: power connection/generator interface close-up (admin upload)
+   - Caption: “Compatible with generator or external power.”
+4) Designed for Gulf Coast heat conditions
+   - Image: heat/worksite glare texture close-up (admin upload)
+   - Caption: “Designed for Gulf Coast seasonal heat cycles.”
+If no images uploaded yet, use clean placeholders with labels; do not crash.
+
+SLIDE 5 — OPERATIONAL HEAT GUIDANCE (INTERACTIVE, COLOR-RESPONSIVE)
+Headline: “Work/Rest regimen reference.”
+Subhead: “Interactive planning reference for Gulf Coast conditions.”
+Build an interactive “Heat Visualizer” card:
+- Rounded 20px container, soft shadow, smooth color transitions (300ms).
+- Temperature slider input:
+  - Range 85°F–115°F, step 1°F, default 95°F.
+- Display selected temperature prominently.
+- Background color changes smoothly by range:
+  - <90°F: soft green
+  - 90–94°F: soft yellow
+  - 95–99°F: amber
+  - 100–104°F: light orange
+  - 105–109°F: deep orange
+  - 110°F+: soft red (professional, not aggressive)
+- Live recommendations shown (short, structured):
+  Rest guidance:
+  - 90–94°F: “10 min rest per hour”
+  - 95–99°F: “20 min rest per hour”
+  - 100–104°F: “30 min rest per hour”
+  - 105–109°F: “45 min rest per 30 min work”
+  - 110°F+: “H&S consultation required”
+  Fluid guidance:
+  - 90–94°F: “12–24 oz/hr”
+  - 95–99°F: “24–36 oz/hr”
+  - 100–109°F: “36–48 oz/hr”
+- Add toggle:
+  ☐ PPE / Confined Space Adjustment
+  When enabled, increase rest recommendation one level (move down one tier).
+- Add small note:
+  “Adjustments may be required based on PPE level, confined space, or direct heat source exposure.”
+- Add collapsed optional section (default collapsed):
+  ▶ View operational impact note
+  Expanded:
+  - Crew size slider 5–300
+  - Output (neutral, non-math):
+    “Higher temperatures can increase cumulative off-tools time across large crews. Cooling positioned near active work areas may reduce extended downtime.”
+- Add enterprise disclaimer line:
+  “Reference tool for planning context. Final work/rest decisions remain under site H&S authority.”
+
+SLIDE 6 — REQUEST DEPLOYMENT REVIEW (FORM + CALL)
+Headline: “Planning manpower this season?”
+Short bullets:
+- “Availability review”
+- “Unit strategy”
+- “Placement alignment”
+- “Delivery scheduling”
+- “Lease vs purchase alignment”
+Primary CTA: “Request Deployment Review”
+Always show phone call CTA.
+Include a gallery preview strip (optional) linking to gallery section if you include one; keep minimal.
+
+GALLERY (LIGHTWEIGHT)
+- Include a small gallery section (either within Slide 6 or as a minimal modal).
+- Gallery images are admin-uploaded and shown with rounded soft-edge cards and lightbox.
+- Keep it simple; no heavy masonry needed.
+
+PRESENTATION REQUEST FORM (used on Slide 6 and /presentation)
+Fields:
+- Name
+- Company
+- Phone (required)
+- Email
+- Job/Site location (city + site)
+- Start date
+- Duration (weeks/months)
+- Units needed (1–50)
+- Lease or Purchase interest (select)
+- Need generator? (yes/no)
+- Notes
+On submit:
+1) Save lead to SQLite with timestamp.
+2) POST JSON to GOOGLE_SHEETS_WEBHOOK_URL (Apps Script) including:
+   timestamp, source="slide-site", page, all fields
+3) If webhook missing/fails, still show success and keep local record.
+4) Generate one-time catalog token in SQLite tied to that lead; show “Unlock Catalog” button with /catalog?token=...
+After success show:
+“Thanks — we’ll follow up to schedule your deployment review. Catalog & spec packet unlocked below.”
+
+ADMIN MODE (USERNAME + PASSWORD REQUIRED)
+Route: /admin
+- Protect with ADMIN_USERNAME and ADMIN_PASSWORD env vars.
+- Implement a simple login form and session cookie.
+- Use secure comparisons; do not store plaintext password in content.json.
+Admin dashboard must allow editing and persistence to /data/content.json:
+- All slide headlines/subheads/bullets
+- Service area label + optional city list
+- Contact info (name/title/phone/emails)
+- Toggle top banner: “Turnaround Season: Reserve early” (on/off + text)
+- Upload hero image
+- Upload material close-up images (4 slots)
+- Upload/remove gallery images
+- Upload/replace catalog PDF (stored but gated)
+- Edit FAQ entries (optional; can be a modal, kept minimal)
+All changes must persist after refresh (write to /data/content.json). Uploads saved to /public/uploads.
+
+CONTENT MODEL
+Create /data/content.json with structured keys for:
+- theme (accent color, radiant text style toggle)
+- banner (enabled/text)
+- contact
+- serviceArea
+- slides (1–6 text)
+- deploymentDetails bullets
+- equipmentMaterials items (title/caption/imagePath)
+- heatGuidance config (thresholds, fluids)
+- gallery images array
+- catalog file path (do not publicly link)
+
+SEO + ACCESSIBILITY
+- Use semantic <section> tags with ids for each slide.
+- Good titles/meta descriptions + OpenGraph.
+- LocalBusiness JSON-LD using contact + service area.
+- Keyboard navigation works: tab order + arrow keys.
+- /classic route recommended: same content vertically, SEO-friendly.
+- Avoid hidden text tricks; content should be readable to crawlers.
+
+README REQUIREMENTS
+Include:
+- How to run locally on Replit
+- Required env vars:
+  ADMIN_USERNAME
+  ADMIN_PASSWORD
+  GOOGLE_SHEETS_WEBHOOK_URL
+- How Admin mode works (login, editing, uploads)
+- Include Google Apps Script code example to receive POSTs and append to a Sheet.
+- Explain catalog gating token behavior.
+
+DELIVERABLES
+- Full working Next.js + Tailwind code
+- Seeded /data/content.json matching the enterprise copy above
+- Smooth desktop horizontal glide + mobile vertical default
+- No crashes if images not uploaded yet
+- Clean, professional UI
