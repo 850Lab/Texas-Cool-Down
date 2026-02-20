@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { Phone, ChevronRight, ChevronLeft, ChevronDown, MapPin, ArrowRight, Menu, X, Zap, Shield, Truck } from "lucide-react";
+import { Phone, ChevronRight, ChevronLeft, ChevronDown, MapPin, ArrowRight, Menu, X, Zap, Shield, Truck, Home as HomeIcon, Flame, Box, Thermometer, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import HeatVisualizer from "@/components/HeatVisualizer";
@@ -47,6 +47,8 @@ export default function Home() {
   const [bannerVisible, setBannerVisible] = useState(true);
   const [slide2Card, setSlide2Card] = useState(0);
   const [slide3Card, setSlide3Card] = useState(0);
+  const [activeSection, setActiveSection] = useState(0);
+  const [contactVisible, setContactVisible] = useState(false);
   const touchStart = useRef<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -80,6 +82,19 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       setBannerVisible(window.scrollY < 50);
+      const sections = Array.from(document.querySelectorAll("[id^='section-']"));
+      const scrollPos = window.scrollY + window.innerHeight / 3;
+      let active = 0;
+      sections.forEach((sec, i) => {
+        const top = (sec as HTMLElement).offsetTop;
+        if (scrollPos >= top) active = i;
+      });
+      setActiveSection(active);
+      const contactEl = document.getElementById("section-5");
+      if (contactEl) {
+        const rect = contactEl.getBoundingClientRect();
+        setContactVisible(rect.top < window.innerHeight * 0.7);
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -641,36 +656,8 @@ export default function Home() {
             >
               Get Started
             </Button>
-            <button
-              className="lg:hidden p-2"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              data-testid="button-mobile-menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
         </div>
-
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1">
-            {SLIDE_LABELS.map((label, i) => (
-              <button
-                key={i}
-                onClick={() => {
-                  if (useHorizontal) scrollToSlide(i);
-                  else scrollToSection(i);
-                }}
-                className="block w-full text-left px-3 py-2 rounded-xl text-sm text-slate-600"
-              >
-                {label}
-              </button>
-            ))}
-            <a href={`tel:${contactInfo.phone}`} className="block px-3 py-2 text-sm text-[#1E6CB6] font-medium">
-              <Phone className="w-3.5 h-3.5 inline mr-2" />
-              {contactInfo.phone}
-            </a>
-          </div>
-        )}
       </header>
 
 
@@ -695,7 +682,7 @@ export default function Home() {
       ) : (
         <div
           className="overflow-y-auto"
-          style={{ paddingTop: banner.enabled ? "80px" : "56px" }}
+          style={{ paddingTop: banner.enabled ? "80px" : "56px", paddingBottom: isMobile ? "64px" : "0" }}
         >
           {renderSlide1()}
           {renderSlide2()}
@@ -727,6 +714,41 @@ export default function Home() {
             </button>
           )}
         </>
+      )}
+
+      {isMobile && (
+        <div
+          className={`fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/50 transition-all duration-500 ${
+            contactVisible ? "opacity-0 translate-y-full pointer-events-none" : "opacity-100 translate-y-0"
+          }`}
+          style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+          data-testid="bottom-tab-bar"
+        >
+          <div className="flex items-center justify-around px-1 py-1.5">
+            {[
+              { icon: <HomeIcon className="w-5 h-5" />, label: "Overview", idx: 0 },
+              { icon: <Flame className="w-5 h-5" />, label: "Context", idx: 1 },
+              { icon: <Truck className="w-5 h-5" />, label: "Deploy", idx: 2 },
+              { icon: <Box className="w-5 h-5" />, label: "Equipment", idx: 3 },
+              { icon: <Thermometer className="w-5 h-5" />, label: "Heat", idx: 4 },
+              { icon: <MessageSquare className="w-5 h-5" />, label: "Contact", idx: 5 },
+            ].map((tab) => (
+              <button
+                key={tab.idx}
+                onClick={() => scrollToSection(tab.idx)}
+                className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors min-w-0 ${
+                  activeSection === tab.idx
+                    ? "text-[#1E6CB6]"
+                    : "text-slate-400"
+                }`}
+                data-testid={`tab-${tab.label.toLowerCase()}`}
+              >
+                {tab.icon}
+                <span className="text-[10px] font-medium leading-tight">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       )}
 
       {showGalleryModal && gallery.length > 0 && (
