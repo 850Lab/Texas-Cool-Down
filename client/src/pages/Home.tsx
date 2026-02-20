@@ -151,8 +151,8 @@ export default function Home() {
         <img
           src={heroImage}
           alt="Cool Down Trailer"
-          className="w-full h-full object-cover"
-          style={{ objectPosition: "center 30%" }}
+          className="w-full h-full object-contain"
+          style={{ objectPosition: "center center" }}
           onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
         <div className="absolute inset-0 bg-slate-900/90" />
