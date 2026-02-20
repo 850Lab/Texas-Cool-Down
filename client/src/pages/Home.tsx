@@ -45,6 +45,23 @@ export default function Home() {
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(true);
+  const [slide2Card, setSlide2Card] = useState(0);
+  const [slide3Card, setSlide3Card] = useState(0);
+  const touchStart = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStart.current = e.touches[0].clientX;
+  };
+
+  const makeSwipeHandler = (current: number, setCurrent: (n: number) => void, max: number) => (e: React.TouchEvent) => {
+    if (touchStart.current === null) return;
+    const diff = touchStart.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0 && current < max - 1) setCurrent(current + 1);
+      if (diff < 0 && current > 0) setCurrent(current - 1);
+    }
+    touchStart.current = null;
+  };
   const scrollRef = useRef<HTMLDivElement>(null);
   const isScrolling = useRef(false);
   const scrollTimeout = useRef<ReturnType<typeof setTimeout>>();
@@ -228,102 +245,143 @@ export default function Home() {
     </section>
   );
 
-  const renderSlide2 = () => (
-    <section id="section-1" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-slate-100`}>
-      <div className="max-w-3xl mx-auto px-8 md:px-16 text-center">
-        <div className="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-8">
-          <Shield className="w-8 h-8 text-amber-600" />
-        </div>
-        <h2
-          className="text-3xl md:text-5xl font-bold text-slate-800 mb-10"
-          style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
-          data-testid="text-headline-2"
-        >
-          {slides["2"]?.headline || "Heat impacts productivity."}
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {(slides["2"]?.bullets || [
-            "Extended walk time off tools",
-            "Increased exposure during outages",
-            "Predictable seasonal demand"
-          ]).map((b: string, i: number) => (
-            <div
-              key={i}
-              className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-200/60 shadow-sm"
-            >
-              <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg font-bold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <p className="text-slate-700 font-medium">{b}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-
-  const renderSlide3 = () => (
-    <section id="section-2" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
-      <div className="max-w-4xl mx-auto px-8 md:px-16">
-        <div className="text-center mb-10">
-          <div className="w-16 h-16 bg-[#1E6CB6]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Truck className="w-8 h-8 text-[#1E6CB6]" />
+  const renderSlide2 = () => {
+    const bullets = slides["2"]?.bullets || [
+      "Extended walk time off tools",
+      "Increased exposure during outages",
+      "Predictable seasonal demand"
+    ];
+    return (
+      <section id="section-1" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-slate-100`}>
+        <div className="max-w-3xl mx-auto px-8 md:px-16 text-center">
+          <div className="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-8">
+            <Shield className="w-8 h-8 text-amber-600" />
           </div>
           <h2
-            className="text-3xl md:text-5xl font-bold text-slate-800"
-            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
-            data-testid="text-headline-3"
+            className="text-3xl md:text-5xl font-bold text-slate-800 mb-10"
+            style={{ textShadow: "0 0 30px rgba(30, 108, 182, 0.15)" }}
+            data-testid="text-headline-2"
           >
-            {slides["3"]?.headline || "Structured deployment."}
+            {slides["2"]?.headline || "Heat impacts productivity."}
           </h2>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {(slides["3"]?.cards || [
-            "Placement near active work zones",
-            "Generator-compatible units",
-            "Scalable multi-unit planning"
-          ]).map((card: string, i: number) => (
+          <div className="relative overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide2Card, setSlide2Card, bullets.length)}>
             <div
-              key={i}
-              className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-sm text-center"
+              className="flex transition-transform duration-400 ease-out"
+              style={{ transform: `translateX(-${slide2Card * 100}%)` }}
             >
-              <div className="w-12 h-12 bg-[#1E6CB6]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                {i === 0 && <MapPin className="w-5 h-5 text-[#1E6CB6]" />}
-                {i === 1 && <Zap className="w-5 h-5 text-[#1E6CB6]" />}
-                {i === 2 && <Truck className="w-5 h-5 text-[#1E6CB6]" />}
-              </div>
-              <p className="text-slate-700 font-medium">{card}</p>
+              {bullets.map((b: string, i: number) => (
+                <div key={i} className="w-full flex-shrink-0 px-4">
+                  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 border border-slate-200/60 shadow-sm max-w-md mx-auto">
+                    <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-5">
+                      <span className="text-xl font-bold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <p className="text-slate-700 font-semibold text-lg">{b}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="flex items-center justify-center gap-3 mt-8">
+              {bullets.map((_: string, i: number) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide2Card(i)}
+                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                    slide2Card === i ? "bg-[#1E6CB6] scale-125" : "bg-slate-300"
+                  }`}
+                  aria-label={`Card ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
+      </section>
+    );
+  };
 
-        <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
-          <button
-            onClick={() => setShowDeploymentDetails(!showDeploymentDetails)}
-            className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
-            data-testid="button-deployment-details"
-          >
-            <ChevronDown className={`w-5 h-5 text-[#1E6CB6] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
-            View deployment details
-          </button>
-          {showDeploymentDetails && (
-            <div className="px-6 pb-5 border-t border-slate-100">
-              <ul className="space-y-3 pt-4">
-                {deploymentDetails.map((d, i) => (
-                  <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6] mt-2 shrink-0" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
+  const renderSlide3 = () => {
+    const cards = slides["3"]?.cards || [
+      "Placement near active work zones",
+      "Generator-compatible units",
+      "Scalable multi-unit planning"
+    ];
+    const cardIcons = [
+      <MapPin className="w-6 h-6 text-[#1E6CB6]" />,
+      <Zap className="w-6 h-6 text-[#1E6CB6]" />,
+      <Truck className="w-6 h-6 text-[#1E6CB6]" />,
+    ];
+    return (
+      <section id="section-2" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
+        <div className="max-w-4xl mx-auto px-8 md:px-16">
+          <div className="text-center mb-10">
+            <div className="w-16 h-16 bg-[#1E6CB6]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Truck className="w-8 h-8 text-[#1E6CB6]" />
             </div>
-          )}
+            <h2
+              className="text-3xl md:text-5xl font-bold text-slate-800"
+              style={{ textShadow: "0 0 30px rgba(30, 108, 182, 0.15)" }}
+              data-testid="text-headline-3"
+            >
+              {slides["3"]?.headline || "Structured deployment."}
+            </h2>
+          </div>
+
+          <div className="relative overflow-hidden mb-8" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide3Card, setSlide3Card, cards.length)}>
+            <div
+              className="flex transition-transform duration-400 ease-out"
+              style={{ transform: `translateX(-${slide3Card * 100}%)` }}
+            >
+              {cards.map((card: string, i: number) => (
+                <div key={i} className="w-full flex-shrink-0 px-4">
+                  <div className="bg-white rounded-2xl p-8 md:p-10 border border-slate-200/60 shadow-sm text-center max-w-md mx-auto">
+                    <div className="w-14 h-14 bg-[#1E6CB6]/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                      {cardIcons[i] || <Truck className="w-6 h-6 text-[#1E6CB6]" />}
+                    </div>
+                    <p className="text-slate-700 font-semibold text-lg">{card}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center justify-center gap-3 mt-8">
+              {cards.map((_: string, i: number) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide3Card(i)}
+                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                    slide3Card === i ? "bg-[#1E6CB6] scale-125" : "bg-slate-300"
+                  }`}
+                  aria-label={`Card ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+            <button
+              onClick={() => setShowDeploymentDetails(!showDeploymentDetails)}
+              className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
+              data-testid="button-deployment-details"
+            >
+              <ChevronDown className={`w-5 h-5 text-[#1E6CB6] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
+              View deployment details
+            </button>
+            {showDeploymentDetails && (
+              <div className="px-6 pb-5 border-t border-slate-100">
+                <ul className="space-y-3 pt-4">
+                  {deploymentDetails.map((d, i) => (
+                    <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6] mt-2 shrink-0" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
-  );
+      </section>
+    );
+  };
 
   const renderSlide4 = () => (
     <section id="section-3" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
