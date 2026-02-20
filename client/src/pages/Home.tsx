@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import HeatVisualizer from "@/components/HeatVisualizer";
 import PresentationForm from "@/components/PresentationForm";
 
-import logoImg from "@assets/CC852915-6931-4353-8AC0-8F63D5BC7381_1771620044105.png";
+import logoImg from "@assets/IMG_9118_1771620044105.png";
 import heroImg from "@assets/IMG_9114_1771620044105.jpeg";
 import matPlexiglass from "@assets/4EB0642E-039D-438D-91A7-A10FF160C120_1771620044105.png";
 import matAC from "@assets/A6828BC6-7DCD-4CBD-A58E-C60FFCAEADB4_1771620044105.png";
@@ -59,7 +59,7 @@ export default function Home() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const useHorizontal = !isMobile && !isClassic;
+  const useHorizontal = (!isMobile || presentationMode) && !isClassic;
 
   const scrollToSlide = useCallback((index: number) => {
     if (!scrollRef.current) return;
@@ -154,7 +154,7 @@ export default function Home() {
           className="w-full h-full object-cover"
           onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/88 to-slate-900/75" />
       </div>
 
       <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
