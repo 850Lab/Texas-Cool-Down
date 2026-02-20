@@ -272,48 +272,52 @@ export default function Home() {
       "from-orange-400 to-amber-500",
     ];
     return (
-      <section id="section-1" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900`}>
-        <div className="max-w-3xl mx-auto px-6 md:px-16 text-center py-12 md:py-0">
-          <h2
-            className="text-2xl md:text-5xl font-bold text-white mb-2"
-            data-testid="text-headline-2"
-          >
-            {slides["2"]?.headline || "Heat impacts productivity."}
-          </h2>
-          <p className="text-slate-400 text-sm mb-6 md:mb-10">Swipe to explore the impact</p>
-
-          <div className="relative overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide2Card, setSlide2Card, bullets.length)}>
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${slide2Card * 100}%)` }}
+      <section id="section-1" className={`${slideClasses} bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900`}>
+        <div className="px-4 md:px-16 py-8 md:py-16 lg:flex lg:items-center lg:justify-center lg:min-h-screen">
+          <div className="w-full max-w-4xl mx-auto">
+            <h2
+              className="text-3xl md:text-5xl font-bold text-white mb-1 px-1"
+              data-testid="text-headline-2"
             >
-              {bullets.map((b: string, i: number) => (
-                <div key={i} className="w-full flex-shrink-0 px-2">
-                  <div className={`bg-gradient-to-br ${bulletColors[i]} rounded-3xl p-8 md:p-12 max-w-sm mx-auto shadow-2xl relative overflow-hidden`}>
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-                    <div className="relative z-10">
-                      <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-5">
-                        {bulletIcons[i]}
+              {slides["2"]?.headline || "Heat impacts productivity."}
+            </h2>
+            <p className="text-slate-400 text-sm mb-5 px-1">Swipe to explore the impact</p>
+
+            <div className="relative overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide2Card, setSlide2Card, bullets.length)}>
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${slide2Card * 100}%)` }}
+              >
+                {bullets.map((b: string, i: number) => (
+                  <div key={i} className="w-full flex-shrink-0">
+                    <div className={`bg-gradient-to-br ${bulletColors[i]} rounded-2xl p-7 md:p-12 shadow-2xl relative overflow-hidden`}>
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+                      <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+                      <div className="relative z-10 flex items-center gap-5">
+                        <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center shrink-0">
+                          {bulletIcons[i]}
+                        </div>
+                        <div>
+                          <span className="text-white/50 text-xs font-bold tracking-widest uppercase block mb-1">{String(i + 1).padStart(2, "0")} / {String(bullets.length).padStart(2, "0")}</span>
+                          <p className="text-white font-bold text-lg md:text-2xl leading-tight">{b}</p>
+                        </div>
                       </div>
-                      <span className="text-white/60 text-xs font-bold tracking-widest uppercase mb-3 block">{String(i + 1).padStart(2, "0")} / {String(bullets.length).padStart(2, "0")}</span>
-                      <p className="text-white font-bold text-xl md:text-2xl leading-tight">{b}</p>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-center gap-2 mt-6">
-              {bullets.map((_: string, i: number) => (
-                <button
-                  key={i}
-                  onClick={() => setSlide2Card(i)}
-                  className={`rounded-full transition-all duration-300 ${
-                    slide2Card === i ? "bg-white w-6 h-2" : "bg-white/30 w-2 h-2"
-                  }`}
-                  aria-label={`Card ${i + 1}`}
-                />
-              ))}
+                ))}
+              </div>
+              <div className="flex items-center justify-center gap-2 mt-5">
+                {bullets.map((_: string, i: number) => (
+                  <button
+                    key={i}
+                    onClick={() => setSlide2Card(i)}
+                    className={`rounded-full transition-all duration-300 ${
+                      slide2Card === i ? "bg-white w-6 h-2" : "bg-white/30 w-2 h-2"
+                    }`}
+                    aria-label={`Card ${i + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -338,74 +342,76 @@ export default function Home() {
       "from-[#0d3d7a] to-[#1E6CB6]",
     ];
     return (
-      <section id="section-2" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
-        <div className="max-w-4xl mx-auto px-6 md:px-16 py-12 md:py-0">
-          <div className="text-center mb-6 md:mb-10">
+      <section id="section-2" className={`${slideClasses} bg-gradient-to-br from-white via-slate-50 to-white`}>
+        <div className="px-4 md:px-16 py-8 md:py-16 lg:flex lg:items-center lg:justify-center lg:min-h-screen">
+          <div className="w-full max-w-4xl mx-auto">
             <h2
-              className="text-2xl md:text-5xl font-bold text-slate-800"
+              className="text-3xl md:text-5xl font-bold text-slate-800 mb-1 px-1"
               data-testid="text-headline-3"
             >
               {slides["3"]?.headline || "Structured deployment."}
             </h2>
-            <p className="text-slate-400 text-sm mt-2">Swipe to see our approach</p>
-          </div>
+            <p className="text-slate-400 text-sm mb-5 px-1">Swipe to see our approach</p>
 
-          <div className="relative overflow-hidden mb-6" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide3Card, setSlide3Card, cards.length)}>
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${slide3Card * 100}%)` }}
-            >
-              {cards.map((card: string, i: number) => (
-                <div key={i} className="w-full flex-shrink-0 px-2">
-                  <div className={`bg-gradient-to-br ${cardColors[i]} rounded-3xl p-8 md:p-12 max-w-sm mx-auto shadow-2xl relative overflow-hidden`}>
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-                    <div className="absolute bottom-0 left-0 w-28 h-28 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-                    <div className="relative z-10">
-                      <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-5">
-                        {cardIcons[i]}
+            <div className="relative overflow-hidden mb-5" onTouchStart={handleTouchStart} onTouchEnd={makeSwipeHandler(slide3Card, setSlide3Card, cards.length)}>
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${slide3Card * 100}%)` }}
+              >
+                {cards.map((card: string, i: number) => (
+                  <div key={i} className="w-full flex-shrink-0">
+                    <div className={`bg-gradient-to-br ${cardColors[i]} rounded-2xl p-7 md:p-12 shadow-2xl relative overflow-hidden`}>
+                      <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+                      <div className="absolute bottom-0 left-0 w-28 h-28 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+                      <div className="relative z-10 flex items-center gap-5">
+                        <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center shrink-0">
+                          {cardIcons[i]}
+                        </div>
+                        <div>
+                          <span className="text-white/50 text-xs font-bold tracking-widest uppercase block mb-1">{String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span>
+                          <p className="text-white font-bold text-lg md:text-2xl leading-tight">{card}</p>
+                        </div>
                       </div>
-                      <span className="text-white/50 text-xs font-bold tracking-widest uppercase mb-3 block">{String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span>
-                      <p className="text-white font-bold text-xl md:text-2xl leading-tight">{card}</p>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-center gap-2 mt-6">
-              {cards.map((_: string, i: number) => (
-                <button
-                  key={i}
-                  onClick={() => setSlide3Card(i)}
-                  className={`rounded-full transition-all duration-300 ${
-                    slide3Card === i ? "bg-[#1E6CB6] w-6 h-2" : "bg-slate-300 w-2 h-2"
-                  }`}
-                  aria-label={`Card ${i + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
-            <button
-              onClick={() => setShowDeploymentDetails(!showDeploymentDetails)}
-              className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
-              data-testid="button-deployment-details"
-            >
-              <ChevronDown className={`w-5 h-5 text-[#1E6CB6] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
-              View deployment details
-            </button>
-            {showDeploymentDetails && (
-              <div className="px-6 pb-5 border-t border-slate-100">
-                <ul className="space-y-3 pt-4">
-                  {deploymentDetails.map((d, i) => (
-                    <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6] mt-2 shrink-0" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
+                ))}
               </div>
-            )}
+              <div className="flex items-center justify-center gap-2 mt-5">
+                {cards.map((_: string, i: number) => (
+                  <button
+                    key={i}
+                    onClick={() => setSlide3Card(i)}
+                    className={`rounded-full transition-all duration-300 ${
+                      slide3Card === i ? "bg-[#1E6CB6] w-6 h-2" : "bg-slate-300 w-2 h-2"
+                    }`}
+                    aria-label={`Card ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <button
+                onClick={() => setShowDeploymentDetails(!showDeploymentDetails)}
+                className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
+                data-testid="button-deployment-details"
+              >
+                <ChevronDown className={`w-5 h-5 text-[#1E6CB6] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
+                View deployment details
+              </button>
+              {showDeploymentDetails && (
+                <div className="px-6 pb-5 border-t border-slate-100">
+                  <ul className="space-y-3 pt-4">
+                    {deploymentDetails.map((d, i) => (
+                      <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#1E6CB6] mt-2 shrink-0" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -413,19 +419,17 @@ export default function Home() {
   };
 
   const renderSlide4 = () => (
-    <section id="section-3" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
-      <div className="max-w-5xl mx-auto px-8 md:px-16">
-        <div className="text-center mb-10">
+    <section id="section-3" className={`${slideClasses} bg-gradient-to-br from-white via-slate-50 to-white`}>
+      <div className="px-4 md:px-16 py-8 md:py-16 lg:flex lg:items-center lg:justify-center lg:min-h-screen">
+        <div className="w-full max-w-5xl mx-auto">
           <h2
-            className="text-3xl md:text-5xl font-bold text-slate-800"
-            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+            className="text-3xl md:text-5xl font-bold text-slate-800 mb-5 px-1"
             data-testid="text-headline-4"
           >
             {slides["4"]?.headline || "Industrial-ready units."}
           </h2>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {(materials.length > 0 ? materials : [
             { title: "Enclosed plexiglass design", caption: "Enclosed panels designed for controlled airflow.", imagePath: "" },
             { title: "A/C equipped", caption: "Integrated cooling for high-temp jobsite conditions.", imagePath: "" },
@@ -467,39 +471,39 @@ export default function Home() {
             );
           })}
         </div>
+        </div>
       </div>
     </section>
   );
 
   const renderSlide5 = () => (
-    <section id="section-4" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
-      <div className="max-w-4xl mx-auto px-8 md:px-16 w-full">
-        <div className="text-center mb-8">
+    <section id="section-4" className={`${slideClasses} bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
+      <div className="px-4 md:px-16 py-8 md:py-16 lg:flex lg:items-center lg:justify-center lg:min-h-screen">
+        <div className="w-full max-w-4xl mx-auto">
           <h2
-            className="text-3xl md:text-5xl font-bold text-slate-800 mb-3"
-            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+            className="text-3xl md:text-5xl font-bold text-slate-800 mb-2 px-1"
             data-testid="text-headline-5"
           >
             {slides["5"]?.headline || "Work/Rest regimen reference."}
           </h2>
-          <p className="text-slate-500 text-base">
+          <p className="text-slate-500 text-sm mb-5 px-1">
             {slides["5"]?.subhead || "Interactive planning reference for Gulf Coast conditions."}
           </p>
-        </div>
 
-        <HeatVisualizer />
+          <HeatVisualizer />
+        </div>
       </div>
     </section>
   );
 
   const renderSlide6 = () => (
-    <section id="section-5" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
-      <div className="max-w-5xl mx-auto px-8 md:px-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+    <section id="section-5" className={`${slideClasses} bg-gradient-to-br from-white via-slate-50 to-white`}>
+      <div className="px-4 md:px-16 py-8 md:py-16 lg:flex lg:items-center lg:justify-center lg:min-h-screen">
+        <div className="w-full max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div>
             <h2
-              className="text-3xl md:text-4xl font-bold text-slate-800 mb-6"
-              style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+              className="text-3xl md:text-4xl font-bold text-slate-800 mb-5"
               data-testid="text-headline-6"
             >
               {slides["6"]?.headline || "Planning manpower this season?"}
@@ -566,12 +570,13 @@ export default function Home() {
             <PresentationForm page="slide-site" />
           </div>
         </div>
+        </div>
       </div>
     </section>
   );
 
   return (
-    <div className="relative bg-white">
+    <div className="relative bg-white overflow-x-hidden">
       {banner.enabled && (
         <div
           className={`bg-[#1E6CB6] text-white text-center py-2 px-4 text-sm font-medium z-50 relative transition-all duration-300 ${
