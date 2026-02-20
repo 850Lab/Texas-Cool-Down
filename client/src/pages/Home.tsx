@@ -179,7 +179,7 @@ export default function Home() {
 
   const slideClasses = useHorizontal
     ? "min-w-[100vw] w-[100vw] h-screen flex-shrink-0 overflow-y-auto snap-start"
-    : "min-h-screen w-full";
+    : "w-full";
 
   const renderSlide1 = () => (
     <section id="section-0" className={`${slideClasses} relative`}>
