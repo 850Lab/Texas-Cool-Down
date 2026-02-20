@@ -1,0 +1,112 @@
+{
+  "theme": {
+    "accentColor": "#26A69A",
+    "radiantText": true
+  },
+  "banner": {
+    "enabled": true,
+    "text": "Turnaround Season: Reserve early"
+  },
+  "contact": {
+    "name": "Brittany Richard",
+    "title": "Site Manager",
+    "phone": "409-540-8249",
+    "emails": [
+      "brittany.richard@ktmaintenance.com",
+      "brittany.richard@motiva.com"
+    ]
+  },
+  "serviceArea": {
+    "label": "Gulf Coast Region",
+    "cities": []
+  },
+  "slides": {
+    "1": {
+      "headline": "On-Site Cool Down Trailers for Industrial Turnarounds",
+      "subhead": "Reduce walk time. Protect crews. Maintain production continuity.",
+      "bullets": [
+        "Gulf Coast deployments",
+        "Lease or purchase structures available",
+        "Defined production & delivery timelines"
+      ],
+      "heroImage": ""
+    },
+    "2": {
+      "headline": "Heat impacts productivity.",
+      "bullets": [
+        "Extended walk time off tools",
+        "Increased exposure during outages",
+        "Predictable seasonal demand"
+      ]
+    },
+    "3": {
+      "headline": "Structured deployment.",
+      "cards": [
+        "Placement near active work zones",
+        "Generator-compatible units",
+        "Scalable multi-unit planning"
+      ]
+    },
+    "4": {
+      "headline": "Industrial-ready units."
+    },
+    "5": {
+      "headline": "Work/Rest regimen reference.",
+      "subhead": "Interactive planning reference for Gulf Coast conditions."
+    },
+    "6": {
+      "headline": "Planning manpower this season?",
+      "bullets": [
+        "Availability review",
+        "Unit strategy",
+        "Placement alignment",
+        "Delivery scheduling",
+        "Lease vs purchase alignment"
+      ]
+    }
+  },
+  "deploymentDetails": [
+    "Lease units available starting now",
+    "Purchase production capacity: 10 units every 2 weeks",
+    "Delivery timelines confirmed during planning call"
+  ],
+  "equipmentMaterials": [
+    {
+      "title": "Enclosed plexiglass design",
+      "caption": "Enclosed panels designed for controlled airflow.",
+      "imagePath": ""
+    },
+    {
+      "title": "A/C equipped",
+      "caption": "Integrated cooling for high-temp jobsite conditions.",
+      "imagePath": ""
+    },
+    {
+      "title": "Generator compatible",
+      "caption": "Compatible with generator or external power.",
+      "imagePath": ""
+    },
+    {
+      "title": "Designed for Gulf Coast heat conditions",
+      "caption": "Designed for Gulf Coast seasonal heat cycles.",
+      "imagePath": ""
+    }
+  ],
+  "heatGuidance": {
+    "rest": {
+      "90-94": "10 min rest per hour",
+      "95-99": "20 min rest per hour",
+      "100-104": "30 min rest per hour",
+      "105-109": "45 min rest per 30 min work",
+      "110+": "H&S consultation required"
+    },
+    "fluid": {
+      "90-94": "12–24 oz/hr",
+      "95-99": "24–36 oz/hr",
+      "100-109": "36–48 oz/hr"
+    }
+  },
+  "gallery": [],
+  "catalogFile": "",
+  "pricing": "Lease or purchase structures available. Project-specific pricing reviewed during planning call."
+}

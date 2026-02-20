@@ -1,0 +1,656 @@
+import { useState, useRef, useEffect, useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { Phone, ChevronRight, ChevronLeft, ChevronDown, MapPin, ArrowRight, Menu, X, Zap, Shield, Truck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import HeatVisualizer from "@/components/HeatVisualizer";
+import PresentationForm from "@/components/PresentationForm";
+
+interface ContentData {
+  banner: { enabled: boolean; text: string };
+  contact: { name: string; title: string; phone: string; emails: string[] };
+  serviceArea: { label: string; cities: string[] };
+  slides: Record<string, any>;
+  deploymentDetails: string[];
+  equipmentMaterials: Array<{ title: string; caption: string; imagePath: string }>;
+  gallery: string[];
+  pricing: string;
+}
+
+const defaultMaterialImages = [
+  "/images/material-plexiglass.png",
+  "/images/material-ac.png",
+  "/images/material-generator.png",
+  "/images/material-heat.png",
+];
+
+const SLIDE_LABELS = ["Overview", "Context", "Deployment", "Equipment", "Heat Guide", "Contact"];
+
+export default function Home() {
+  const [location] = useLocation();
+  const isClassic = location === "/classic";
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [presentationMode, setPresentationMode] = useState(false);
+  const [showDeploymentDetails, setShowDeploymentDetails] = useState(false);
+  const [showGalleryModal, setShowGalleryModal] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isScrolling = useRef(false);
+  const scrollTimeout = useRef<ReturnType<typeof setTimeout>>();
+
+  const { data: content } = useQuery<ContentData>({
+    queryKey: ["/api/content"],
+  });
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 1024);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const useHorizontal = !isMobile && !isClassic;
+
+  const scrollToSlide = useCallback((index: number) => {
+    if (!scrollRef.current) return;
+    const target = index * window.innerWidth;
+    scrollRef.current.scrollTo({ left: target, behavior: "smooth" });
+    setCurrentSlide(index);
+    setMobileMenuOpen(false);
+  }, []);
+
+  const scrollToSection = useCallback((index: number) => {
+    const el = document.getElementById(`section-${index}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      setMobileMenuOpen(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!useHorizontal || !scrollRef.current) return;
+    const container = scrollRef.current;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      container.scrollLeft += delta * 1.2;
+
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+      scrollTimeout.current = setTimeout(() => {
+        const slideWidth = window.innerWidth;
+        const nearestSlide = Math.round(container.scrollLeft / slideWidth);
+        setCurrentSlide(Math.max(0, Math.min(5, nearestSlide)));
+      }, 100);
+    };
+
+    const handleScroll = () => {
+      const slideWidth = window.innerWidth;
+      const nearestSlide = Math.round(container.scrollLeft / slideWidth);
+      setCurrentSlide(Math.max(0, Math.min(5, nearestSlide)));
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    container.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      container.removeEventListener("scroll", handleScroll);
+    };
+  }, [useHorizontal]);
+
+  useEffect(() => {
+    if (!useHorizontal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" && currentSlide < 5) {
+        scrollToSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft" && currentSlide > 0) {
+        scrollToSlide(currentSlide - 1);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [useHorizontal, currentSlide, scrollToSlide]);
+
+  const c = content || {} as ContentData;
+  const slides = c.slides || {};
+  const heroImage = slides["1"]?.heroImage || "/images/hero-default.png";
+  const materials = c.equipmentMaterials || [];
+  const contactInfo = c.contact || { name: "Brittany Richard", title: "Site Manager", phone: "409-540-8249", emails: [] };
+  const serviceArea = c.serviceArea || { label: "Gulf Coast Region" };
+  const banner = c.banner || { enabled: false, text: "" };
+  const gallery = c.gallery || [];
+  const deploymentDetails = c.deploymentDetails || [];
+  const progress = ((currentSlide + 1) / 6) * 100;
+
+  const scrollToForm = () => {
+    if (useHorizontal) {
+      scrollToSlide(5);
+    } else {
+      scrollToSection(5);
+    }
+  };
+
+  const slideClasses = useHorizontal
+    ? "min-w-[100vw] w-[100vw] h-screen flex-shrink-0 overflow-y-auto snap-start"
+    : "min-h-screen w-full";
+
+  const renderSlide1 = () => (
+    <section id="section-0" className={`${slideClasses} relative`}>
+      <div className="absolute inset-0">
+        <img
+          src={heroImage}
+          alt="Cool Down Trailer"
+          className="w-full h-full object-cover"
+          onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-default.png"; }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/30" />
+      </div>
+
+      <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
+        <div className="max-w-2xl">
+          <Badge className="mb-6 bg-[#26A69A]/20 text-[#26A69A] border-[#26A69A]/30 rounded-full px-4 py-1.5 text-sm no-default-hover-elevate no-default-active-elevate">
+            <MapPin className="w-3.5 h-3.5 mr-1.5" />
+            {serviceArea.label}
+          </Badge>
+
+          <h1
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight"
+            style={{
+              textShadow: "0 0 40px rgba(38, 166, 154, 0.3), 0 2px 4px rgba(0,0,0,0.3)"
+            }}
+            data-testid="text-headline-1"
+          >
+            {slides["1"]?.headline || "On-Site Cool Down Trailers for Industrial Turnarounds"}
+          </h1>
+
+          <p className="text-lg md:text-xl text-slate-300 mb-8 font-light leading-relaxed">
+            {slides["1"]?.subhead || "Reduce walk time. Protect crews. Maintain production continuity."}
+          </p>
+
+          <ul className="space-y-3 mb-10">
+            {(slides["1"]?.bullets || [
+              "Gulf Coast deployments",
+              "Lease or purchase structures available",
+              "Defined production & delivery timelines"
+            ]).map((b: string, i: number) => (
+              <li key={i} className="flex items-center gap-3 text-slate-200">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#26A69A]" />
+                <span className="text-base">{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button
+              size="lg"
+              onClick={scrollToForm}
+              className="rounded-full px-8 py-6 text-base font-semibold bg-[#26A69A] text-white gap-2"
+              data-testid="button-request-review"
+            >
+              Request Deployment Review
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+            <a href={`tel:${contactInfo.phone}`}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full px-8 py-6 text-base font-semibold border-white/30 text-white bg-white/10 backdrop-blur-sm gap-2 w-full sm:w-auto"
+                data-testid="button-call-now"
+              >
+                <Phone className="w-4 h-4" />
+                Call Now
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
+  const renderSlide2 = () => (
+    <section id="section-1" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-slate-100`}>
+      <div className="max-w-3xl mx-auto px-8 md:px-16 text-center">
+        <div className="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-8">
+          <Shield className="w-8 h-8 text-amber-600" />
+        </div>
+        <h2
+          className="text-3xl md:text-5xl font-bold text-slate-800 mb-10"
+          style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+          data-testid="text-headline-2"
+        >
+          {slides["2"]?.headline || "Heat impacts productivity."}
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {(slides["2"]?.bullets || [
+            "Extended walk time off tools",
+            "Increased exposure during outages",
+            "Predictable seasonal demand"
+          ]).map((b: string, i: number) => (
+            <div
+              key={i}
+              className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-200/60 shadow-sm"
+            >
+              <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <span className="text-lg font-bold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="text-slate-700 font-medium">{b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+
+  const renderSlide3 = () => (
+    <section id="section-2" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
+      <div className="max-w-4xl mx-auto px-8 md:px-16">
+        <div className="text-center mb-10">
+          <div className="w-16 h-16 bg-[#26A69A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <Truck className="w-8 h-8 text-[#26A69A]" />
+          </div>
+          <h2
+            className="text-3xl md:text-5xl font-bold text-slate-800"
+            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+            data-testid="text-headline-3"
+          >
+            {slides["3"]?.headline || "Structured deployment."}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          {(slides["3"]?.cards || [
+            "Placement near active work zones",
+            "Generator-compatible units",
+            "Scalable multi-unit planning"
+          ]).map((card: string, i: number) => (
+            <div
+              key={i}
+              className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-sm text-center"
+            >
+              <div className="w-12 h-12 bg-[#26A69A]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                {i === 0 && <MapPin className="w-5 h-5 text-[#26A69A]" />}
+                {i === 1 && <Zap className="w-5 h-5 text-[#26A69A]" />}
+                {i === 2 && <Truck className="w-5 h-5 text-[#26A69A]" />}
+              </div>
+              <p className="text-slate-700 font-medium">{card}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+          <button
+            onClick={() => setShowDeploymentDetails(!showDeploymentDetails)}
+            className="w-full px-6 py-4 flex items-center gap-3 text-left text-slate-700 font-medium"
+            data-testid="button-deployment-details"
+          >
+            <ChevronDown className={`w-5 h-5 text-[#26A69A] transition-transform duration-200 ${showDeploymentDetails ? "rotate-180" : ""}`} />
+            View deployment details
+          </button>
+          {showDeploymentDetails && (
+            <div className="px-6 pb-5 border-t border-slate-100">
+              <ul className="space-y-3 pt-4">
+                {deploymentDetails.map((d, i) => (
+                  <li key={i} className="flex items-start gap-3 text-slate-600 text-sm">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#26A69A] mt-2 shrink-0" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+
+  const renderSlide4 = () => (
+    <section id="section-3" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
+      <div className="max-w-5xl mx-auto px-8 md:px-16">
+        <div className="text-center mb-10">
+          <h2
+            className="text-3xl md:text-5xl font-bold text-slate-800"
+            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+            data-testid="text-headline-4"
+          >
+            {slides["4"]?.headline || "Industrial-ready units."}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {(materials.length > 0 ? materials : [
+            { title: "Enclosed plexiglass design", caption: "Enclosed panels designed for controlled airflow.", imagePath: "" },
+            { title: "A/C equipped", caption: "Integrated cooling for high-temp jobsite conditions.", imagePath: "" },
+            { title: "Generator compatible", caption: "Compatible with generator or external power.", imagePath: "" },
+            { title: "Designed for Gulf Coast heat conditions", caption: "Designed for Gulf Coast seasonal heat cycles.", imagePath: "" },
+          ]).map((mat, i) => {
+            const imgSrc = mat.imagePath || defaultMaterialImages[i] || "";
+            return (
+              <div
+                key={i}
+                className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-visible group"
+              >
+                <div className="aspect-[4/3] bg-slate-100 rounded-t-2xl overflow-hidden">
+                  {imgSrc ? (
+                    <img
+                      src={imgSrc}
+                      alt={mat.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = "none";
+                        (e.target as HTMLImageElement).parentElement!.classList.add("flex", "items-center", "justify-center");
+                        const placeholder = document.createElement("span");
+                        placeholder.className = "text-slate-400 text-sm font-medium";
+                        placeholder.textContent = mat.title;
+                        (e.target as HTMLImageElement).parentElement!.appendChild(placeholder);
+                      }}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-slate-400 text-sm font-medium">{mat.title}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="p-5">
+                  <h3 className="text-sm font-bold text-slate-800 mb-1">{mat.title}</h3>
+                  <p className="text-sm text-slate-500">{mat.caption}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+
+  const renderSlide5 = () => (
+    <section id="section-4" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-50`}>
+      <div className="max-w-4xl mx-auto px-8 md:px-16 w-full">
+        <div className="text-center mb-8">
+          <h2
+            className="text-3xl md:text-5xl font-bold text-slate-800 mb-3"
+            style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+            data-testid="text-headline-5"
+          >
+            {slides["5"]?.headline || "Work/Rest regimen reference."}
+          </h2>
+          <p className="text-slate-500 text-base">
+            {slides["5"]?.subhead || "Interactive planning reference for Gulf Coast conditions."}
+          </p>
+        </div>
+
+        <HeatVisualizer />
+      </div>
+    </section>
+  );
+
+  const renderSlide6 = () => (
+    <section id="section-5" className={`${slideClasses} flex items-center justify-center bg-gradient-to-br from-white via-slate-50 to-white`}>
+      <div className="max-w-5xl mx-auto px-8 md:px-16 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <h2
+              className="text-3xl md:text-4xl font-bold text-slate-800 mb-6"
+              style={{ textShadow: "0 0 30px rgba(38, 166, 154, 0.15)" }}
+              data-testid="text-headline-6"
+            >
+              {slides["6"]?.headline || "Planning manpower this season?"}
+            </h2>
+
+            <ul className="space-y-3 mb-8">
+              {(slides["6"]?.bullets || [
+                "Availability review",
+                "Unit strategy",
+                "Placement alignment",
+                "Delivery scheduling",
+                "Lease vs purchase alignment"
+              ]).map((b: string, i: number) => (
+                <li key={i} className="flex items-center gap-3 text-slate-600">
+                  <div className="w-6 h-6 rounded-full bg-[#26A69A]/10 flex items-center justify-center shrink-0">
+                    <ChevronRight className="w-3.5 h-3.5 text-[#26A69A]" />
+                  </div>
+                  <span className="text-sm font-medium">{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-sm mb-6">
+              <p className="text-sm text-slate-500 mb-4">
+                {c.pricing || "Lease or purchase structures available. Project-specific pricing reviewed during planning call."}
+              </p>
+              <a href={`tel:${contactInfo.phone}`} className="inline-flex items-center gap-2 text-[#26A69A] font-semibold text-sm">
+                <Phone className="w-4 h-4" />
+                {contactInfo.phone}
+              </a>
+              <div className="mt-3 text-xs text-slate-400">
+                <p>{contactInfo.name} — {contactInfo.title}</p>
+                {contactInfo.emails?.map((e, i) => (
+                  <p key={i}>{e}</p>
+                ))}
+              </div>
+            </div>
+
+            {gallery.length > 0 && (
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {gallery.slice(0, 4).map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { setGalleryIndex(i); setShowGalleryModal(true); }}
+                    className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-slate-200"
+                  >
+                    <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
+                  </button>
+                ))}
+                {gallery.length > 4 && (
+                  <button
+                    onClick={() => { setGalleryIndex(0); setShowGalleryModal(true); }}
+                    className="w-16 h-16 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 text-xs text-slate-500 font-medium border border-slate-200"
+                  >
+                    +{gallery.length - 4}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-slate-200/60 shadow-lg">
+            <h3 className="text-lg font-bold text-slate-800 mb-6">Request Deployment Review</h3>
+            <PresentationForm page="slide-site" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
+  return (
+    <div className="relative bg-white">
+      {banner.enabled && (
+        <div className="bg-[#26A69A] text-white text-center py-2 px-4 text-sm font-medium z-50 relative" data-testid="banner">
+          {banner.text}
+        </div>
+      )}
+
+      {useHorizontal && (
+        <div className="fixed top-0 left-0 right-0 z-40" style={{ top: banner.enabled ? "32px" : "0" }}>
+          <div className="h-1 bg-slate-200/50">
+            <div
+              className="h-full bg-[#26A69A] transition-all duration-300 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      <header
+        className="fixed z-40 left-0 right-0 bg-white/80 backdrop-blur-xl border-b border-slate-200/50"
+        style={{ top: banner.enabled ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0") }}
+      >
+        <div className="flex items-center justify-between px-4 md:px-8 h-14">
+          <div className="flex items-center gap-3">
+            <span className="text-base font-bold text-slate-800 tracking-tight">Texas Cool Down Trailers</span>
+          </div>
+
+          <div className="hidden lg:flex items-center gap-1">
+            {SLIDE_LABELS.map((label, i) => (
+              <button
+                key={i}
+                onClick={() => useHorizontal ? scrollToSlide(i) : scrollToSection(i)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  currentSlide === i && useHorizontal
+                    ? "bg-[#26A69A]/10 text-[#26A69A]"
+                    : "text-slate-500"
+                }`}
+                data-testid={`nav-${label.toLowerCase().replace(/\s/g, "-")}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a href={`tel:${contactInfo.phone}`} className="hidden md:flex">
+              <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-slate-200">
+                <Phone className="w-3.5 h-3.5" />
+                {contactInfo.phone}
+              </Button>
+            </a>
+            <Button
+              size="sm"
+              onClick={scrollToForm}
+              className="rounded-full text-xs bg-[#26A69A] text-white"
+              data-testid="button-header-cta"
+            >
+              Get Started
+            </Button>
+            <button
+              className="lg:hidden p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              data-testid="button-mobile-menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1">
+            {SLIDE_LABELS.map((label, i) => (
+              <button
+                key={i}
+                onClick={() => {
+                  if (useHorizontal) scrollToSlide(i);
+                  else scrollToSection(i);
+                }}
+                className="block w-full text-left px-3 py-2 rounded-xl text-sm text-slate-600"
+              >
+                {label}
+              </button>
+            ))}
+            <a href={`tel:${contactInfo.phone}`} className="block px-3 py-2 text-sm text-[#26A69A] font-medium">
+              <Phone className="w-3.5 h-3.5 inline mr-2" />
+              {contactInfo.phone}
+            </a>
+          </div>
+        )}
+      </header>
+
+      {isMobile && !isClassic && (
+        <div className="fixed bottom-6 right-6 z-40">
+          <button
+            onClick={() => setPresentationMode(!presentationMode)}
+            className="bg-white shadow-lg rounded-full px-4 py-2.5 text-xs font-medium text-slate-600 border border-slate-200"
+            data-testid="button-presentation-toggle"
+          >
+            {presentationMode ? "Standard View" : "Presentation View"}
+          </button>
+        </div>
+      )}
+
+      {useHorizontal ? (
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-auto overflow-y-hidden h-screen snap-x snap-mandatory"
+          style={{
+            scrollBehavior: "auto",
+            scrollSnapType: "x mandatory",
+            paddingTop: banner.enabled ? "80px" : "60px",
+            WebkitOverflowScrolling: "touch",
+          }}
+        >
+          {renderSlide1()}
+          {renderSlide2()}
+          {renderSlide3()}
+          {renderSlide4()}
+          {renderSlide5()}
+          {renderSlide6()}
+        </div>
+      ) : (
+        <div
+          className="overflow-y-auto"
+          style={{ paddingTop: banner.enabled ? "80px" : "56px" }}
+        >
+          {renderSlide1()}
+          {renderSlide2()}
+          {renderSlide3()}
+          {renderSlide4()}
+          {renderSlide5()}
+          {renderSlide6()}
+        </div>
+      )}
+
+      {useHorizontal && (
+        <>
+          {currentSlide > 0 && (
+            <button
+              onClick={() => scrollToSlide(currentSlide - 1)}
+              className="fixed left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center border border-slate-200/50"
+              data-testid="button-prev-slide"
+            >
+              <ChevronLeft className="w-5 h-5 text-slate-600" />
+            </button>
+          )}
+          {currentSlide < 5 && (
+            <button
+              onClick={() => scrollToSlide(currentSlide + 1)}
+              className="fixed right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center border border-slate-200/50"
+              data-testid="button-next-slide"
+            >
+              <ChevronRight className="w-5 h-5 text-slate-600" />
+            </button>
+          )}
+        </>
+      )}
+
+      {showGalleryModal && gallery.length > 0 && (
+        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setShowGalleryModal(false)}>
+          <div className="relative max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setShowGalleryModal(false)}
+              className="absolute -top-12 right-0 text-white"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <img
+              src={gallery[galleryIndex]}
+              alt={`Gallery ${galleryIndex + 1}`}
+              className="w-full rounded-2xl"
+            />
+            <div className="flex justify-center gap-2 mt-4">
+              {gallery.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setGalleryIndex(i)}
+                  className={`w-2.5 h-2.5 rounded-full transition-colors ${i === galleryIndex ? "bg-white" : "bg-white/40"}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
