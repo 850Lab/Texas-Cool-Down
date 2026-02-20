@@ -8,7 +8,7 @@ import HeatVisualizer from "@/components/HeatVisualizer";
 import PresentationForm from "@/components/PresentationForm";
 
 import logoImg from "@assets/IMG_9118_1771620044105.png";
-import heroImg from "@assets/IMG_9114_1771620044105.jpeg";
+import heroImg from "@assets/36D3274D-8694-4276-AB65-29ACECED5A1F_1771621866011.png";
 import matPlexiglass from "@assets/4EB0642E-039D-438D-91A7-A10FF160C120_1771620044105.png";
 import matAC from "@assets/A6828BC6-7DCD-4CBD-A58E-C60FFCAEADB4_1771620044105.png";
 import matGenerator from "@assets/IMG_9113_1771620044105.jpeg";
