@@ -209,8 +209,22 @@ export default function Home() {
         <div className="absolute inset-0 bg-slate-900/90" />
       </div>
 
-      <div className="relative z-10 flex items-center h-full px-8 md:px-16 lg:px-24">
-        <div className="max-w-2xl">
+      {isMobile && (
+        <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
+          <img src={logoImg} alt="Texas Cool Down Trailers" className="h-10 w-auto" />
+          <Button
+            size="sm"
+            onClick={scrollToForm}
+            className="rounded-full text-xs bg-[#1E6CB6] text-white"
+            data-testid="button-mobile-header-cta"
+          >
+            Get Started
+          </Button>
+        </div>
+      )}
+
+      <div className="relative z-10 flex items-center h-full px-6 md:px-16 lg:px-24">
+        <div className="max-w-2xl pt-16 md:pt-0">
           <Badge className="mb-6 bg-[#1E6CB6]/20 text-[#1E6CB6] border-[#1E6CB6]/30 rounded-full px-4 py-1.5 text-sm no-default-hover-elevate no-default-active-elevate">
             <MapPin className="w-3.5 h-3.5 mr-1.5" />
             {serviceArea.label}
@@ -614,51 +628,53 @@ export default function Home() {
         </div>
       )}
 
-      <header
-        className="fixed z-40 left-0 right-0 bg-white/80 backdrop-blur-xl border-b border-slate-200/50"
-        style={{ top: banner.enabled && bannerVisible ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0"), transition: "top 0.3s ease" }}
-      >
-        <div className="flex items-center justify-between px-4 md:px-8 h-14">
-          <div className="flex items-center gap-2">
-            <img src={logoImg} alt="Texas Cool Down Trailers" className="h-10 w-auto" />
-            <span className="text-base font-bold text-slate-800 tracking-tight hidden sm:inline">Texas Cool Down Trailers</span>
-          </div>
+      {!isMobile && (
+        <header
+          className="fixed z-40 left-0 right-0 bg-white/80 backdrop-blur-xl border-b border-slate-200/50"
+          style={{ top: banner.enabled && bannerVisible ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0"), transition: "top 0.3s ease" }}
+        >
+          <div className="flex items-center justify-between px-4 md:px-8 h-14">
+            <div className="flex items-center gap-2">
+              <img src={logoImg} alt="Texas Cool Down Trailers" className="h-10 w-auto" />
+              <span className="text-base font-bold text-slate-800 tracking-tight hidden sm:inline">Texas Cool Down Trailers</span>
+            </div>
 
-          <div className="hidden lg:flex items-center gap-1">
-            {SLIDE_LABELS.map((label, i) => (
-              <button
-                key={i}
-                onClick={() => useHorizontal ? scrollToSlide(i) : scrollToSection(i)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  currentSlide === i && useHorizontal
-                    ? "bg-[#1E6CB6]/10 text-[#1E6CB6]"
-                    : "text-slate-500"
-                }`}
-                data-testid={`nav-${label.toLowerCase().replace(/\s/g, "-")}`}
+            <div className="hidden lg:flex items-center gap-1">
+              {SLIDE_LABELS.map((label, i) => (
+                <button
+                  key={i}
+                  onClick={() => useHorizontal ? scrollToSlide(i) : scrollToSection(i)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    currentSlide === i && useHorizontal
+                      ? "bg-[#1E6CB6]/10 text-[#1E6CB6]"
+                      : "text-slate-500"
+                  }`}
+                  data-testid={`nav-${label.toLowerCase().replace(/\s/g, "-")}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <a href={`tel:${contactInfo.phone}`} className="hidden md:flex">
+                <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-slate-200">
+                  <Phone className="w-3.5 h-3.5" />
+                  {contactInfo.phone}
+                </Button>
+              </a>
+              <Button
+                size="sm"
+                onClick={scrollToForm}
+                className="rounded-full text-xs bg-[#1E6CB6] text-white"
+                data-testid="button-header-cta"
               >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a href={`tel:${contactInfo.phone}`} className="hidden md:flex">
-              <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-slate-200">
-                <Phone className="w-3.5 h-3.5" />
-                {contactInfo.phone}
+                Get Started
               </Button>
-            </a>
-            <Button
-              size="sm"
-              onClick={scrollToForm}
-              className="rounded-full text-xs bg-[#1E6CB6] text-white"
-              data-testid="button-header-cta"
-            >
-              Get Started
-            </Button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
 
       {useHorizontal ? (
@@ -682,7 +698,7 @@ export default function Home() {
       ) : (
         <div
           className="overflow-y-auto"
-          style={{ paddingTop: banner.enabled ? "80px" : "56px", paddingBottom: isMobile ? "64px" : "0" }}
+          style={{ paddingTop: isMobile ? (banner.enabled && bannerVisible ? "32px" : "0") : (banner.enabled ? "80px" : "56px"), paddingBottom: isMobile ? "64px" : "0" }}
         >
           {renderSlide1()}
           {renderSlide2()}
