@@ -7,6 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import HeatVisualizer from "@/components/HeatVisualizer";
 import PresentationForm from "@/components/PresentationForm";
 
+import logoImg from "@assets/CC852915-6931-4353-8AC0-8F63D5BC7381_1771620044105.png";
+import heroImg from "@assets/IMG_9114_1771620044105.jpeg";
+import matPlexiglass from "@assets/4EB0642E-039D-438D-91A7-A10FF160C120_1771620044105.png";
+import matAC from "@assets/A6828BC6-7DCD-4CBD-A58E-C60FFCAEADB4_1771620044105.png";
+import matGenerator from "@assets/IMG_9113_1771620044105.jpeg";
+import matHeat from "@assets/94A902AE-8059-4B27-AB98-E35D6658DC95_1771620044105.png";
+
 interface ContentData {
   banner: { enabled: boolean; text: string };
   contact: { name: string; title: string; phone: string; emails: string[] };
@@ -19,10 +26,10 @@ interface ContentData {
 }
 
 const defaultMaterialImages = [
-  "/images/material-plexiglass.png",
-  "/images/material-ac.png",
-  "/images/material-generator.png",
-  "/images/material-heat.png",
+  matPlexiglass,
+  matAC,
+  matGenerator,
+  matHeat,
 ];
 
 const SLIDE_LABELS = ["Overview", "Context", "Deployment", "Equipment", "Heat Guide", "Contact"];
@@ -117,7 +124,7 @@ export default function Home() {
 
   const c = content || {} as ContentData;
   const slides = c.slides || {};
-  const heroImage = slides["1"]?.heroImage || "/images/hero-default.png";
+  const heroImage = slides["1"]?.heroImage || heroImg;
   const materials = c.equipmentMaterials || [];
   const contactInfo = c.contact || { name: "Brittany Richard", title: "Site Manager", phone: "409-540-8249", emails: [] };
   const serviceArea = c.serviceArea || { label: "Gulf Coast Region" };
@@ -145,7 +152,7 @@ export default function Home() {
           src={heroImage}
           alt="Cool Down Trailer"
           className="w-full h-full object-cover"
-          onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-default.png"; }}
+          onError={(e) => { (e.target as HTMLImageElement).src = heroImg; }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/30" />
       </div>
@@ -490,8 +497,9 @@ export default function Home() {
         style={{ top: banner.enabled ? (useHorizontal ? "36px" : "32px") : (useHorizontal ? "4px" : "0") }}
       >
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
-          <div className="flex items-center gap-3">
-            <span className="text-base font-bold text-slate-800 tracking-tight">Texas Cool Down Trailers</span>
+          <div className="flex items-center gap-2">
+            <img src={logoImg} alt="Texas Cool Down Trailers" className="h-10 w-auto" />
+            <span className="text-base font-bold text-slate-800 tracking-tight hidden sm:inline">Texas Cool Down Trailers</span>
           </div>
 
           <div className="hidden lg:flex items-center gap-1">
