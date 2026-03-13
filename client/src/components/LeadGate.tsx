@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { CheckCircle, Loader2, Send } from "lucide-react";
-import logoImg from "@assets/IMG_9118_1771620044105.png";
+import logoImg from "@assets/image_1773424882273.png";
 
 export interface GateFieldConfig {
   show: boolean;
@@ -120,10 +120,10 @@ export default function LeadGate({ formConfig, onUnlock }: LeadGateProps) {
       data-testid="lead-gate-overlay"
     >
       <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden">
-        <div className="bg-[#1E6CB6] px-8 pt-8 pb-6 text-center">
-          <img src={logoImg} alt="Texas Cool Down Trailers" className="h-16 w-auto mx-auto mb-4 drop-shadow-md" />
-          <h2 className="text-xl font-bold text-white" data-testid="text-gate-title">{cfg.title}</h2>
-          <p className="text-blue-100 text-sm mt-1" data-testid="text-gate-description">{cfg.description}</p>
+        <div className="bg-white px-8 pt-8 pb-6 text-center border-b border-slate-100">
+          <img src={logoImg} alt="Texas Cool Down Trailers" className="h-20 w-auto mx-auto mb-3" />
+          <h2 className="text-xl font-bold text-slate-800" data-testid="text-gate-title">{cfg.title}</h2>
+          <p className="text-slate-500 text-sm mt-1" data-testid="text-gate-description">{cfg.description}</p>
         </div>
 
         <div className="px-8 py-6">
