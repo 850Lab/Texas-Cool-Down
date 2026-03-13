@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { CheckCircle, Loader2, Send } from "lucide-react";
-import logoImg from "@assets/image_1773424961321.png";
+import logoImg from "@assets/8B8FB852-2051-4013-9CFA-5D4816860347_1773425052680.png";
 
 export interface GateFieldConfig {
   show: boolean;
