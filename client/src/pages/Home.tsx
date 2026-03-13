@@ -110,7 +110,7 @@ export default function Home() {
     return () => clearInterval(t);
   }, []);
 
-  const useHorizontal = !isMobile && !isClassic;
+  const useHorizontal = false;
 
   const scrollToSlide = useCallback((index: number) => {
     if (!scrollRef.current) return;
@@ -192,12 +192,10 @@ export default function Home() {
     }
   };
 
-  const slideClasses = useHorizontal
-    ? "min-w-[100vw] w-[100vw] h-screen flex-shrink-0 overflow-y-auto snap-start"
-    : "w-full";
+  const slideClasses = "w-full";
 
   const renderSlide1 = () => (
-    <section id="section-0" className={`${slideClasses} relative`}>
+    <section id="section-0" className={`${slideClasses} relative min-h-screen`}>
       <div className="absolute inset-0">
         <img
           src={heroImage}
@@ -643,9 +641,9 @@ export default function Home() {
               {SLIDE_LABELS.map((label, i) => (
                 <button
                   key={i}
-                  onClick={() => useHorizontal ? scrollToSlide(i) : scrollToSection(i)}
+                  onClick={() => scrollToSection(i)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    currentSlide === i && useHorizontal
+                    activeSection === i
                       ? "bg-[#1E6CB6]/10 text-[#1E6CB6]"
                       : "text-slate-500"
                   }`}
