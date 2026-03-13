@@ -43,5 +43,20 @@ Conversion-focused presentation website for Texas Cool Down Trailers targeting e
 - Full admin content management with image uploads
 - Mobile responsive with presentation mode toggle
 
+## Lead Gate
+- Full-screen overlay blocks site access until form is completed
+- Stored in localStorage (`tcdt_access`) so returning visitors skip the gate
+- Gate is rendered in `Home.tsx` using `LeadGate.tsx` component
+- Config comes from `content.gateForm` in content.json / API
+
+## Gate Form Config (content.gateForm)
+- `enabled` — toggle gate on/off
+- `title`, `description`, `buttonText`, `successTitle`, `successMessage` — all editable
+- `fields` — 11 fields, each with `show`, `label`, `required` controls
+- Fully managed from Admin panel → "Lead Gate Form" section
+
 ## Recent Changes
 - Initial build: Full presentation site with all 6 slides, admin panel, catalog gating, heat visualizer
+- Vertical scroll enforced on all devices (horizontal removed)
+- Lead gate added: form-wall on first visit, localStorage unlock
+- Admin "Lead Gate Form" section: toggle gate, edit all text, show/hide/require each field

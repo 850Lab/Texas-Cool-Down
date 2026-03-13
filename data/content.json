@@ -7,6 +7,27 @@
     "enabled": true,
     "text": "Turnaround Season: Reserve early"
   },
+  "gateForm": {
+    "enabled": true,
+    "title": "Request Site Access",
+    "description": "Enter your details to view the full presentation.",
+    "buttonText": "Get Access",
+    "successTitle": "You're in.",
+    "successMessage": "Welcome. Scroll down to explore the full presentation.",
+    "fields": {
+      "name":            { "show": true,  "label": "Name",               "required": true  },
+      "company":         { "show": true,  "label": "Company",            "required": false },
+      "phone":           { "show": true,  "label": "Phone",              "required": true  },
+      "email":           { "show": true,  "label": "Email",              "required": false },
+      "location":        { "show": false, "label": "Job/Site Location",  "required": false },
+      "startDate":       { "show": false, "label": "Start Date",         "required": false },
+      "duration":        { "show": false, "label": "Duration",           "required": false },
+      "unitsNeeded":     { "show": false, "label": "Units Needed",       "required": false },
+      "leaseOrPurchase": { "show": false, "label": "Interest",           "required": false },
+      "needGenerator":   { "show": false, "label": "Need Generator?",    "required": false },
+      "notes":           { "show": false, "label": "Additional Notes",   "required": false }
+    }
+  },
   "contact": {
     "name": "Brittany Richard",
     "title": "Site Manager",

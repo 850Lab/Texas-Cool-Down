@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import HeatVisualizer from "@/components/HeatVisualizer";
 import PresentationForm from "@/components/PresentationForm";
 
+import LeadGate from "@/components/LeadGate";
 import logoImg from "@assets/IMG_9118_1771620044105.png";
 import heroImg from "@assets/36D3274D-8694-4276-AB65-29ACECED5A1F_1771621866011.png";
 import matPlexiglass from "@assets/4EB0642E-039D-438D-91A7-A10FF160C120_1771620044105.png";
@@ -37,6 +38,9 @@ const SLIDE_LABELS = ["Overview", "Context", "Deployment", "Equipment", "Heat Gu
 export default function Home() {
   const [location] = useLocation();
   const isClassic = location === "/classic";
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    try { return !!localStorage.getItem("tcdt_access"); } catch { return false; }
+  });
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
@@ -602,8 +606,21 @@ export default function Home() {
     </section>
   );
 
+  const gateConfig = content?.gateForm;
+  const gateEnabled = gateConfig?.enabled !== false;
+
   return (
     <div className="relative bg-white overflow-x-hidden">
+      {gateEnabled && !isUnlocked && (
+        <LeadGate
+          formConfig={gateConfig}
+          onUnlock={() => {
+            try { localStorage.setItem("tcdt_access", "1"); } catch {}
+            setIsUnlocked(true);
+          }}
+        />
+      )}
+
       {banner.enabled && (
         <div
           className={`bg-[#1E6CB6] text-white text-center py-2 px-4 text-sm font-medium z-50 relative transition-all duration-300 ${

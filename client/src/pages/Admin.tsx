@@ -240,6 +240,109 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
           />
         </Section>
 
+        <Section title="Lead Gate Form">
+          <div className="flex items-center gap-4 mb-4">
+            <Switch
+              checked={formData.gateForm?.enabled !== false}
+              onCheckedChange={(v) => updateField("gateForm.enabled", v)}
+            />
+            <Label className="text-sm text-slate-600">Enable gate (require form before viewing site)</Label>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <Label className="text-xs text-slate-500">Form Title</Label>
+              <Input
+                value={formData.gateForm?.title || ""}
+                onChange={(e) => updateField("gateForm.title", e.target.value)}
+                className="rounded-xl mt-1"
+                placeholder="Request Site Access"
+              />
+            </div>
+            <div>
+              <Label className="text-xs text-slate-500">Submit Button Text</Label>
+              <Input
+                value={formData.gateForm?.buttonText || ""}
+                onChange={(e) => updateField("gateForm.buttonText", e.target.value)}
+                className="rounded-xl mt-1"
+                placeholder="Get Access"
+              />
+            </div>
+            <div>
+              <Label className="text-xs text-slate-500">Description (below title)</Label>
+              <Input
+                value={formData.gateForm?.description || ""}
+                onChange={(e) => updateField("gateForm.description", e.target.value)}
+                className="rounded-xl mt-1"
+                placeholder="Enter your details to view the full presentation."
+              />
+            </div>
+            <div>
+              <Label className="text-xs text-slate-500">Success Title</Label>
+              <Input
+                value={formData.gateForm?.successTitle || ""}
+                onChange={(e) => updateField("gateForm.successTitle", e.target.value)}
+                className="rounded-xl mt-1"
+                placeholder="You're in."
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Label className="text-xs text-slate-500">Success Message</Label>
+              <Input
+                value={formData.gateForm?.successMessage || ""}
+                onChange={(e) => updateField("gateForm.successMessage", e.target.value)}
+                className="rounded-xl mt-1"
+                placeholder="Welcome. Scroll down to explore..."
+              />
+            </div>
+          </div>
+
+          <div className="border-t border-slate-100 pt-4">
+            <p className="text-xs font-semibold text-slate-700 mb-3">Form Fields</p>
+            <div className="space-y-3">
+              {[
+                { key: "name",            defaultLabel: "Name"              },
+                { key: "company",         defaultLabel: "Company"           },
+                { key: "phone",           defaultLabel: "Phone"             },
+                { key: "email",           defaultLabel: "Email"             },
+                { key: "location",        defaultLabel: "Job/Site Location" },
+                { key: "startDate",       defaultLabel: "Start Date"        },
+                { key: "duration",        defaultLabel: "Duration"          },
+                { key: "unitsNeeded",     defaultLabel: "Units Needed"      },
+                { key: "leaseOrPurchase", defaultLabel: "Interest"          },
+                { key: "needGenerator",   defaultLabel: "Need Generator?"   },
+                { key: "notes",           defaultLabel: "Additional Notes"  },
+              ].map(({ key, defaultLabel }) => {
+                const fieldPath = `gateForm.fields.${key}`;
+                const fieldData = formData.gateForm?.fields?.[key] || { show: false, label: defaultLabel, required: false };
+                return (
+                  <div key={key} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                    <Switch
+                      checked={fieldData.show || false}
+                      onCheckedChange={(v) => updateField(`${fieldPath}.show`, v)}
+                    />
+                    <div className="flex-1 grid grid-cols-2 gap-2">
+                      <Input
+                        value={fieldData.label || defaultLabel}
+                        onChange={(e) => updateField(`${fieldPath}.label`, e.target.value)}
+                        className="rounded-lg text-xs h-8"
+                        placeholder={defaultLabel}
+                      />
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={fieldData.required || false}
+                          onCheckedChange={(v) => updateField(`${fieldPath}.required`, v)}
+                        />
+                        <Label className="text-xs text-slate-500">Required</Label>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
         <Section title="Contact Information">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
