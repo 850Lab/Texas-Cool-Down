@@ -8,7 +8,7 @@ import HeatVisualizer from "@/components/HeatVisualizer";
 import PresentationForm from "@/components/PresentationForm";
 
 import LeadGate from "@/components/LeadGate";
-import logoImg from "@assets/image_1773424882273.png";
+import logoImg from "@assets/image_1773424961321.png";
 import heroImg from "@assets/36D3274D-8694-4276-AB65-29ACECED5A1F_1771621866011.png";
 import matPlexiglass from "@assets/4EB0642E-039D-438D-91A7-A10FF160C120_1771620044105.png";
 import matAC from "@assets/A6828BC6-7DCD-4CBD-A58E-C60FFCAEADB4_1771620044105.png";
@@ -213,9 +213,7 @@ export default function Home() {
 
       {isMobile && (
         <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
-          <div className="bg-white/95 rounded-xl px-2 py-1 shadow-sm">
-            <img src={logoImg} alt="Texas Cool Down Trailers" className="h-9 w-auto" />
-          </div>
+          <img src={logoImg} alt="Texas Cool Down Trailers" className="h-14 w-auto drop-shadow-lg" />
           <Button
             size="sm"
             onClick={scrollToForm}
